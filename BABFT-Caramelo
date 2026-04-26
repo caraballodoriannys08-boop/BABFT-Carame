@@ -1,0 +1,27 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local gui = Instance.new("ScreenGui")
+local frame = Instance.new("Frame")
+local btn = Instance.new("TextButton")
+
+gui.Parent = player.PlayerGui
+frame.Parent = gui
+frame.Size = UDim2.new(0, 150, 0, 80)
+frame.Position = UDim2.new(0, 10, 0, 50)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 40)
+
+btn.Parent = frame
+btn.Size = UDim2.new(0, 130, 0, 40)
+btn.Position = UDim2.new(0, 10, 0, 10)
+btn.Text = "Velocidad x2"
+
+local vel = 1
+btn.MouseButton1Click:Connect(function()
+    vel = vel == 1 and 2 or 1
+    humanoid.WalkSpeed = 16 * vel
+    btn.Text = "Velocidad x" .. vel
+end)
+
+print("Mi script funciona!")
